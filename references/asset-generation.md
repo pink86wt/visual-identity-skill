@@ -1,0 +1,19 @@
+# Graphic asset generation
+
+Generate graphic files when feasible. For a mark, explore the formats that serve the brief: wordmark, lettermark, geometric or abstract mark, pictorial mark, emblem, combination mark, or responsive set. Sketch meaningfully different silhouettes. Develop a few promising forms, inspect balance and counterspace, and refine optical spacing, alignment, and wordmark/symbol balance. Use relevant geometry from an approved logo as a constraint. For sketches or drafts, preserve their sources and show refinements as separate files.
+
+## Build and export
+
+- Prefer SVG masters with a deliberate `viewBox`, accessible labeling where used inline, and readable paths, shapes, or groups. Make colors and geometry easy to find and edit. Keep a clean master; derive a variant from intentional geometry for a particular scale or background.
+- Check external references, clipping, drawable bounds, transparency, strokes, and output dimensions. For a portable file, use self-contained geometry and avoid remote assets or unresolved font dependencies. A linked or embedded raster remains raster. A vector path can be editable even when a raster element appears elsewhere in the composition.
+- Live text needs the specified font and has fallback risk. Preserve an editable text master where useful. Export a separate outlined version only if tooling and licensing allow it. Hand-drawn letterforms can be genuine geometry. A live-text fallback preview must say which font was used and where rendering can differ.
+- Deliver only relevant files, such as a primary or secondary logo, wordmark, symbol, monochrome, reverse, favicon, app icon, social avatar, pattern, or illustration. Render PNG when a consumer needs raster and a suitable exporter exists. Verify actual size, alpha/background and crop. For icons check target masks, safe area and required formats when known. Document export sizes and any print color or physical proofs that remain pending.
+- Image generation can help explore motifs or produce illustrations and mockups. Treat its output according to the actual file type, use licensed inputs and obtain authorization before external transfer of private material. If a generated image suggests a mark, redraw suitable geometry for a vector deliverable and review the result. Inspect relevant visual relationships before using a rendering as evidence.
+
+## Validate quality
+
+First check structure and dependencies, including XML, `viewBox`, link and font requirements, editable geometry, file type and export dimensions. Then render and inspect when possible. Use typical reading sizes and relevant small sizes (such as 16, 24 and 32 px for a favicon), the same sizes across alternatives, and positive, reverse and one-ink reproductions on intended light and dark grounds. Use sufficient surrounding space to identify artifacts of the shape itself.
+
+Assess product relevance, distinctiveness, recognizability, visual balance, proportions, optical spacing and alignment. At small size, look for collapsed counters, weak strokes, missing negative space, blur, cropping and loss of silhouette. Simplify a small variant when the full mark cannot carry detail. Verify scaling, monochrome, background compatibility and relevant media where feasible. Note observed failures and retest refined versions. Report structural checks and rendered observations separately. A rendering command or a source read alone cannot establish visual quality.
+
+Keep originals, external references, editable working masters, drafts and approved exports traceable. Record status, revision, purpose, dimensions or sizing guidance, dependencies, inspection evidence and unresolved checks. An accepted concept can still have outstanding technical checks. Reserve readiness claims for the verified uses and report any relevant outstanding checks or lack of legal clearance.

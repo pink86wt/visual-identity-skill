@@ -1,0 +1,6 @@
+interface:
+  display_name: "Visual Identity"
+  short_description: "Design visual identities and editable graphic assets"
+  default_prompt: "Use $visual-identity to explore visual directions and show them in a comparable identity board."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"

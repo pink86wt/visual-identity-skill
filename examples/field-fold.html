@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Fold · Identity exploration</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f7f4ed; color: #242820; font: 16px/1.48 system-ui, sans-serif; }
+main { width: min(94%, 1280px); margin: 0 auto; padding: 38px 0 32px; }
+.intro { border-top: 5px solid #242820; padding: 18px 0 22px; }
+.label { margin: 0; font-size: .75rem; font-weight: 720; letter-spacing: .07em; text-transform: uppercase; }
+h1 { margin: 6px 0; font: bold clamp(2.8rem, 7vw, 5.2rem)/1 Georgia, serif; letter-spacing: -.055em; }
+.intro p:last-child { margin: 9px 0 0; max-width: 62ch; }
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+article { background: #fffdfa; border: 1px solid #c9c6ba; padding: 16px; }
+.direction { min-height: 67px; }
+h2 { margin: 4px 0 10px; font-size: 1.3rem; line-height: 1.2; }
+h3 { margin: 12px 0 5px; font-size: .82rem; }
+.specimen, .application { background: var(--ground); color: var(--ink); }
+.specimen { height: 139px; padding: 15px; display: grid; align-content: center; gap: 5px; }
+.lockup { display: flex; align-items: center; gap: 5px; font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1; }
+.lockup svg { flex: 0 0 auto; }
+.specimen p, .application p { margin: 0; }
+.contour-press .specimen, .contour-press .application { font-family: Georgia, serif; }
+.contour-press .specimen { justify-items: center; text-align: center; }
+.contour-press .lockup { font-weight: 700; letter-spacing: -.055em; }
+.survey-ledger .specimen, .survey-ledger .application { font-family: ui-monospace, Menlo, monospace; }
+.survey-ledger .specimen { border-top: 5px solid var(--ink); }
+.survey-ledger .lockup { font-size: clamp(1.55rem, 2.8vw, 2.2rem); font-weight: 700; letter-spacing: -.07em; }
+.switchback-tape .specimen, .switchback-tape .application { font-family: system-ui, sans-serif; }
+.switchback-tape .specimen { background: var(--accent); }
+.switchback-tape .lockup { font-weight: 900; letter-spacing: -.055em; word-spacing: .09em; text-transform: uppercase; }
+.rationale, .trade { font-size: .88rem; margin: 10px 0; min-height: 4.4em; }
+.swatches { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 0; padding: 0; gap: 8px; }
+.swatches li { font-size: .74rem; }
+.swatches span { display: block; height: 19px; margin-bottom: 4px; border: 1px solid #24282033; }
+.swatches code { display: block; }
+.application { height: 145px; padding: 12px 15px; display: grid; align-content: start; gap: 2px; font-size: .86rem; }
+.app-meta { display: flex; gap: 4px; align-items: center; font-size: .78rem; }
+.application .locality { font-size: 1.5rem; font-weight: 720; }
+.application .distance { margin-top: 7px; font-size: .8rem; }
+.contour-press .application { border: 2px solid var(--accent); }
+.contour-press .application .locality { border-bottom: 1px solid var(--accent); }
+.survey-ledger .application { border-left: 6px solid var(--ink); }
+.survey-ledger .app-meta { border-bottom: 1px solid var(--ink); }
+.switchback-tape .application { border-top: 9px solid var(--accent); }
+.switchback-tape .application .locality { text-transform: uppercase; letter-spacing: -.03em; word-spacing: .05em; }
+.tests { display: grid; grid-template-columns: 3fr 1fr; gap: 4px; }
+.size-test, .reverse-test { height: 58px; display: flex; align-items: center; justify-content: space-evenly; }
+.size-test { color: #121212; background: #f1eee8; }
+.size-test span { display: grid; justify-items: center; align-content: end; height: 51px; }
+.size-test small { font-size: .67rem; }
+.reverse-test { color: #fff; background: #242820; }
+a { color: #273f6e; font-size: .85rem; text-underline-offset: .15em; }
+footer { margin-top: 19px; font-size: .83rem; }
+@media (max-width: 1049px) { .board { grid-template-columns: 1fr; } .rationale, .trade { min-height: 0; } }
+@media (min-width: 1050px) { article { display: grid; grid-template-rows: 67px 139px 85px auto 35px 145px 35px 58px 91px auto; } }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="contour-press" viewBox="0 0 76 76"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 43c9-7 12-29 31-31 16-2 26 11 22 23-5 16-27 21-43 23"/><path d="M24 43c4-5 8-20 19-21s16 7 12 14c-4 8-13 12-25 14"/><path d="M36 39c2-4 5-9 9-9 4 0 5 3 3 6-1 2-4 4-7 5"/></g></symbol><symbol id="survey-ledger" viewBox="0 0 76 76"><g fill="currentColor"><path d="M12 13h20v7H19v13h-7zm33 0h19v20h-7V20H45zM12 43h7v13h13v7H12zm45 0h7v20H45v-7h12z"/><rect x="29" y="29" width="17" height="17"/></g></symbol><symbol id="switchback-tape" viewBox="0 0 76 76"><path fill="currentColor" d="M9 49 34 15h13l-9 23 25-16-2 15-30 20H17l9-21z"/></symbol></svg>
+<main>
+<header class="intro">
+  <p class="label">Fictional trail note tool · Proposal r01 · Unapproved</p>
+  <h1>Field Fold</h1>
+  <p>Three visual directions for recording short trail observations. Compare the same note, canvas sizes, and symbol tests.</p>
+</header>
+<section class="board" aria-label="Three comparable identity directions">
+    <article class="contour-press" style="--ground:#F2E5CA;--ink:#193A31;--accent:#AD542F">
+      <header class="direction"><p class="label">Survey lines in ink</p><h2>Contour Press</h2></header>
+      <div class="specimen">
+        <div class="lockup"><svg width="56" height="56" viewBox="0 0 76 76" aria-hidden="true"><use href="#contour-press"/></svg><span>Field Fold</span></div>
+        <p>The terrain sets the rhythm.</p>
+      </div>
+      <p class="rationale">Nested contours and a reading face give short observations the feel of a durable field journal.</p>
+      <ul class="swatches" aria-label="Palette"><li><span style="background:#F2E5CA"></span>Paper <code>#F2E5CA</code></li><li><span style="background:#193A31"></span>Ink <code>#193A31</code></li><li><span style="background:#AD542F"></span>Clay <code>#AD542F</code></li></ul>
+      <h3>Trail note card</h3>
+      <div class="application">
+        <div class="app-meta"><svg width="25" height="25" viewBox="0 0 76 76" aria-hidden="true"><use href="#contour-press"/></svg><span>Field Fold</span></div>
+        <p class="locality">Cedar Loop</p>
+        <p>Creek crossing clear.</p>
+        <p class="distance">2.4 km to the ridge</p>
+      </div>
+      <h3>Symbol reproduction</h3>
+      <div class="tests">
+        <div class="size-test" aria-label="Monochrome at 16, 24 and 32 pixels"><span><svg width="16" height="16" viewBox="0 0 76 76" aria-hidden="true"><use href="#contour-press"/></svg><small>16 px</small></span><span><svg width="24" height="24" viewBox="0 0 76 76" aria-hidden="true"><use href="#contour-press"/></svg><small>24 px</small></span><span><svg width="32" height="32" viewBox="0 0 76 76" aria-hidden="true"><use href="#contour-press"/></svg><small>32 px</small></span></div>
+        <div class="reverse-test" aria-label="Reversed symbol at 32 pixels"><svg width="32" height="32" viewBox="0 0 76 76" aria-hidden="true"><use href="#contour-press"/></svg></div>
+      </div>
+      <p class="trade"><strong>Trade-off</strong> Curves carry the identity across paper and screen. Tight gaps soften at the smallest size.</p>
+      <a href="contour-press.svg" download>Download the draft symbol SVG</a>
+    </article>
+    <article class="survey-ledger" style="--ground:#E1EBF7;--ink:#243774;--accent:#A34325">
+      <header class="direction"><p class="label">A place in the record</p><h2>Survey Ledger</h2></header>
+      <div class="specimen">
+        <div class="lockup"><svg width="56" height="56" viewBox="0 0 76 76" aria-hidden="true"><use href="#survey-ledger"/></svg><span>Field Fold</span></div>
+        <p>Every observation has a place.</p>
+      </div>
+      <p class="rationale">Offset survey blocks, a mono specimen, and ruled composition make each note feel deliberately indexed.</p>
+      <ul class="swatches" aria-label="Palette"><li><span style="background:#E1EBF7"></span>Graph <code>#E1EBF7</code></li><li><span style="background:#243774"></span>Indigo <code>#243774</code></li><li><span style="background:#A34325"></span>Orange <code>#A34325</code></li></ul>
+      <h3>Trail note card</h3>
+      <div class="application">
+        <div class="app-meta"><svg width="25" height="25" viewBox="0 0 76 76" aria-hidden="true"><use href="#survey-ledger"/></svg><span>Field Fold</span></div>
+        <p class="locality">Cedar Loop</p>
+        <p>Creek crossing clear.</p>
+        <p class="distance">2.4 km to the ridge</p>
+      </div>
+      <h3>Symbol reproduction</h3>
+      <div class="tests">
+        <div class="size-test" aria-label="Monochrome at 16, 24 and 32 pixels"><span><svg width="16" height="16" viewBox="0 0 76 76" aria-hidden="true"><use href="#survey-ledger"/></svg><small>16 px</small></span><span><svg width="24" height="24" viewBox="0 0 76 76" aria-hidden="true"><use href="#survey-ledger"/></svg><small>24 px</small></span><span><svg width="32" height="32" viewBox="0 0 76 76" aria-hidden="true"><use href="#survey-ledger"/></svg><small>32 px</small></span></div>
+        <div class="reverse-test" aria-label="Reversed symbol at 32 pixels"><svg width="32" height="32" viewBox="0 0 76 76" aria-hidden="true"><use href="#survey-ledger"/></svg></div>
+      </div>
+      <p class="trade"><strong>Trade-off</strong> The grid stays clear in a small app tile. Used everywhere, it could make the journal feel too administrative.</p>
+      <a href="survey-ledger.svg" download>Download the draft symbol SVG</a>
+    </article>
+    <article class="switchback-tape" style="--ground:#F4F0EC;--ink:#452344;--accent:#CFEC70">
+      <header class="direction"><p class="label">A route you can follow</p><h2>Switchback Tape</h2></header>
+      <div class="specimen">
+        <div class="lockup"><svg width="56" height="56" viewBox="0 0 76 76" aria-hidden="true"><use href="#switchback-tape"/></svg><span>Field Fold</span></div>
+        <p>A short note keeps you moving.</p>
+      </div>
+      <p class="rationale">A broad, folded trail mark and forceful sans type turn the note into a quick, visible marker.</p>
+      <ul class="swatches" aria-label="Palette"><li><span style="background:#F4F0EC"></span>Chalk <code>#F4F0EC</code></li><li><span style="background:#452344"></span>Plum <code>#452344</code></li><li><span style="background:#CFEC70"></span>Lime <code>#CFEC70</code></li></ul>
+      <h3>Trail note card</h3>
+      <div class="application">
+        <div class="app-meta"><svg width="25" height="25" viewBox="0 0 76 76" aria-hidden="true"><use href="#switchback-tape"/></svg><span>Field Fold</span></div>
+        <p class="locality">Cedar Loop</p>
+        <p>Creek crossing clear.</p>
+        <p class="distance">2.4 km to the ridge</p>
+      </div>
+      <h3>Symbol reproduction</h3>
+      <div class="tests">
+        <div class="size-test" aria-label="Monochrome at 16, 24 and 32 pixels"><span><svg width="16" height="16" viewBox="0 0 76 76" aria-hidden="true"><use href="#switchback-tape"/></svg><small>16 px</small></span><span><svg width="24" height="24" viewBox="0 0 76 76" aria-hidden="true"><use href="#switchback-tape"/></svg><small>24 px</small></span><span><svg width="32" height="32" viewBox="0 0 76 76" aria-hidden="true"><use href="#switchback-tape"/></svg><small>32 px</small></span></div>
+        <div class="reverse-test" aria-label="Reversed symbol at 32 pixels"><svg width="32" height="32" viewBox="0 0 76 76" aria-hidden="true"><use href="#switchback-tape"/></svg></div>
+      </div>
+      <p class="trade"><strong>Trade-off</strong> The silhouette holds up in one ink. The loud treatment is best reserved for covers, markers and short labels.</p>
+      <a href="switchback-tape.svg" download>Download the draft symbol SVG</a>
+    </article>
+</section>
+<footer>Example content and system type specimens. The three SVG downloads are editable draft marks. Font rendering can vary by device. Physical reproduction and legal clearance remain unverified.</footer>
+</main>
+</body>
+</html>

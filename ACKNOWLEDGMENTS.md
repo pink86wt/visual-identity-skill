@@ -1,0 +1,16 @@
+# Research and acknowledgments
+
+Visual Identity uses original instructions, examples and artwork. The following workflows informed its design. This package contains zero upstream scripts, fonts or artwork. The listed licenses describe the reviewed sources.
+
+| Source | License checked | Inspiration |
+| --- | --- | --- |
+| [Fatih Aydost, Brand Identity](https://raw.githubusercontent.com/fatihaydost/brand-identity-skill/main/skills/brand-identity/SKILL.md) | [MIT](https://raw.githubusercontent.com/fatihaydost/brand-identity-skill/main/LICENSE), plus [separate notices for bundled material](https://github.com/fatihaydost/brand-identity-skill/blob/main/THIRD_PARTY_NOTICES.md) | Compare visual systems as cohesive sets, test marks at small sizes, and distinguish measured results from design judgment. |
+| [Arnab Bag, Brand-building-skills](https://raw.githubusercontent.com/arnabbagxd/Brand-building-skills/main/skills/brand-identity/SKILL.md) | [MIT](https://github.com/arnabbagxd/Brand-building-skills/blob/main/LICENSE) | Reuse existing product context, make personality actionable, and distinguish name generation from evaluation. |
+| [Vidual Labs, Branding](https://github.com/vidual-labs/digital-marketing-skills/blob/main/skills/marketing/branding/SKILL.md) | [MIT](https://github.com/vidual-labs/digital-marketing-skills/blob/main/LICENSE) | Review concrete use cases and preserve recognizable assets where a refresh can solve the problem. |
+| [Magnus Hedemark, Brand Designer](https://github.com/magnus919/agent-skills/blob/main/brand-designer/SKILL.md) | [MIT](https://github.com/magnus919/agent-skills/blob/main/LICENSE.md) | Adjust the handoff to the user's needs, link canonical sources, and record approval and evidence gaps. |
+| [Anthropic, Canvas Design](https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/SKILL.md) and [Frontend Design](https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md) | Apache-2.0 for the [Canvas Design](https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/LICENSE.txt) and [Frontend Design](https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/LICENSE.txt) examples reviewed | Express concepts through form and composition, and derive distinctive visual choices from the subject matter. |
+| [Damir Sokolovsky, Unslop](https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md) and [its Visuals reference](https://raw.githubusercontent.com/heydamir/unslop/main/skills/unslop/references/visuals.md) | [CC BY 4.0](https://github.com/heydamir/unslop/blob/main/LICENSE) | Critique actual renders in context and examine whether creative choices are specific to the product. |
+
+The author's sibling skills, UI Consistency v1.2.1 and Git Conventions v1.1.0, informed packaging, progressive reference loading, approval boundaries, and ordinary-chat interaction. The UI handoff follows UI Consistency's existing identity guidance.
+
+Review completed on 2026-12-22. All six upstream repositories had inspectable skill instructions. Some supplemental files, including Fatih Aydost's logo reference and Magnus Hedemark's reference-led direction guide, were inaccessible during review. Attribution reflects the instructions and resources actually reviewed.
