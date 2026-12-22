@@ -3,7 +3,7 @@ name: visual-identity
 description: Explore, create, refine, document, or audit a project's visual identity, including logos and icons, palettes, typography, imagery, graphic language, identity boards, and editable assets. Use for new identities, focused visual tasks, approved-logo extensions, draft or sketch refinement, and identity refreshes. Use strategy and naming when useful to the visual work. Route production UI redesign or implementation to the project's UI workflow.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 # Visual Identity
 
@@ -37,6 +37,7 @@ Use [asset generation](references/asset-generation.md) for graphics, [visual pre
 
 ## Boundaries and handoff
 
+- Store authorized artifacts in the target project by default. Use the [artifact storage, lifecycle and version-control policy](references/artifacts.md) for directory choice, tracking preferences, resumption and relocation. Storage choices do not grant permission to write in AUDIT or other read-only work.
 - Use [interoperability](references/interoperability.md) for UI Consistency or other skills. Keep identity rules at product level. Preserve production UI code during exploration and leave UI design documents and migration records to the separately authorized UI workflow.
 - Use [project integration](references/project-integration.md) for optional instruction proposals. Require explicit permission for each AGENTS.md or CLAUDE.md edit. Leave global agent settings alone.
 - Preserve user files. Keep AUDIT report-only by default. Keep Git mutations, GitHub operations, and publication outside this skill. Never install dependencies automatically or configure tools without authorization. Obtain authorization before sending private assets to external services. Protect credentials and check rights before using or redistributing external material.

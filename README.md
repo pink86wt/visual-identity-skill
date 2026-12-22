@@ -1,6 +1,6 @@
 # Visual Identity
 
-Version **1.0.0** · MIT · Mirella Cetronio
+Version **1.0.1** · MIT · Mirella Cetronio
 
 A reusable Agent Skill for designing, refining, documenting and maintaining visual identities. Use it for a personal project, an open-source app, a website, a mobile app, a product, a service or an organization. It supports a single app icon, palette or type decision as well as a complete identity. The baseline uses Markdown, editable SVG and standalone HTML/CSS, with zero mandatory external dependencies.
 
@@ -69,9 +69,17 @@ Modes work independently and in combination. Start from an approved logo, a draf
 
 The skill reports technical checks and visual inspection separately, and labels substitutions, placeholders and outstanding checks. An optional generator, browser, vector editor, exporter, font inspector or design connector can improve the work. [Optional tooling setup](references/optional-tooling.md)
 
+## Where artifacts live
+
+The skill stores authorized documentation, proposals, artwork and previews in the target project by default. It reuses existing directories and keeps exploration separate from production assets. Git tracking is a separate choice. The skill recommends versioning permanent guides and assets required by the app, defaults to recommending local-only exploration, and follows your preference for working documents and project-specific exceptions.
+
+Ignored files remain available to sessions with access to the local workspace. Git does not automatically share them with collaborators or other machines. The skill can propose ignore rules and checks for tracked matches before recommending them. Changes to ignore files require explicit approval. When an external location is necessary, the skill explains why, gives the exact location and proposes moving the artifacts into the project when feasible. [Artifact storage, lifecycle and version-control policy](references/artifacts.md)
+
 ## UI and skills interoperability
 
 UI Consistency v1.2.1 and later compatible versions can consume approved identity rules in INIT and use pending refresh directions as conditional inputs in REDESIGN. Identity guidance supplies approved marks, visual principles, roles, pairings and assets. UI Consistency interprets those in `DESIGN.md`, `DESIGN.next.md`, `UI-MIGRATION.md` and the separate implementation workflow. Identity approval, UI design approval and UI implementation authorization have distinct scopes. See [the handoff guidance](references/interoperability.md).
+
+For a combined refresh and redesign, the two workflows can share a project-local comparison board and link to it from their respective proposals.
 
 Other design, accessibility, image generation, branding, content and Git workflow skills can supply context. Conflicts are reported against approved guidance and evidence. This skill requires none of them. Optional AGENTS.md or CLAUDE.md integration starts with a [project-specific proposal](references/project-integration.md) and each file needs its own edit approval.
 

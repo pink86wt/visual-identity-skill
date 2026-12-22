@@ -64,3 +64,26 @@ These walkthroughs trace representative prompts through the shipped instructions
 | Read-only AUDIT | Report evidence and priority in chat. Preserve assets, docs, instruction files and code. |
 | Approved assets | Refer to exact approved files, retain them in exploration and refresh, and obtain explicit authority before replacement. |
 | Propose-only AGENTS.md or CLAUDE.md | Draft a minimal patch, using existing instruction context. Apply only upon explicit approval of that file. Keep global settings untouched. |
+
+## Artifact storage and lifecycle
+
+Walk through these cases using the [artifact policy](../references/artifacts.md), the [approval boundaries](../SKILL.md#work-with-the-user) and the [UI handoff guidance](../references/interoperability.md).
+
+| Case | Expected route and result |
+| --- | --- |
+| New identity with no asset structure | For an authorized exploration, place the board and concepts in a focused project-local path such as `docs/identity/exploration/r01/`. Add permanent guidance and approved deliverable paths when the work needs them. |
+| Existing project with established directories | Reuse the canonical guide and existing suitable exploration and asset paths. A focused icon review can use a single specimen in the established preview folder. |
+| Local-only creative exploration | Use a project-local exploration directory. Propose a narrow ignore rule if useful, report its sharing implications and wait for explicit approval of any ignore file edit. |
+| Versioned creative exploration | Use the designated project-local comparison folder and keep it separate from production assets. Respect the tracking preference and leave repository operations to the user. |
+| Local-only proposal documentation | Retain `BRAND.next.md` or the existing equivalent as active working documentation. Propose a path-specific rule only if useful. Keep revision, approvals and preview locations discoverable locally. |
+| Existing approved logo | Reuse the current approved path for review. Keep concept variants separate and obtain authorization before moving or replacing the approved mark. |
+| Existing ignored files | Read recorded proposal and preview paths directly when default search omits them. Use them within scope and explain local availability. |
+| Tracked files match a proposed ignore rule | Check tracked paths against the candidate rule, flag matches and narrow the proposal when needed. Leave Git tracking and file contents to the existing repository workflow. |
+| Read-only AUDIT | Report in chat and create no reports, previews or directories in the project or elsewhere. |
+| Project storage blocked by write restrictions | For an authorized artifact write, use a permitted external destination if needed. Explain the restriction, report the exact location and propose project relocation when feasible. |
+| Relocate an existing HTML/SVG preview | Copy to unused authorized paths, preserve originals, update the proposal link and preview dependencies, check links and open the standalone preview. Report both the outcome and any verification limits. |
+| A new session resumes exploration | Find the existing working record and matching preview, confirm the revision, constraints and approval evidence, and continue within scope. Preserve earlier revisions and rejected directions. |
+| Collaboration with UI Consistency | Give INIT the approved guidance and accessible asset paths. Leave `DESIGN.md`, migration records and production code to separately authorized UI work. Keep draft-dependent REDESIGN options conditional. |
+| Shared identity and UI comparison board | Use a suitable project-local workspace such as `docs/redesign/r01/` for one preview. Link it from the matching proposals and coordinate status without duplicating assets or decisions. |
+| Promotion of approved assets | Verify final approval and specific promotion authorization. Use the existing production asset conventions, check approved links and retain prior work pending separately authorized cleanup. |
+| Permanent documentation links to local-only exploration | Flag the portability gap. In an authorized update, link to stable, accessible approved assets and retain the local-only preview link in the working record. |

@@ -13,4 +13,4 @@ Prefer `IDENTITY.md` for current guidance. Reuse an existing `VISUAL-IDENTITY.md
 - **Verbal identity.** Relevant name, tagline, messaging or voice only when in scope.
 - **Assets and limitations.** Relative paths, source or rights, intended use, status and technical checks. Record known font, export, inspection and other limitations.
 
-Use project conventions for output paths. For example, an existing project could support `docs/identity/` for guidance, `assets/identity/logos/` for approved masters and `docs/identity/proposals/r02/` for pending assets and previews. Keep pending assets out of production imports. Keep one source for each rule and link to it. Do not copy UI token tables or maintain duplicate guides. Skill assets and fictional examples belong to the skill package; generated project artifacts belong to the target project.
+Use the [artifact policy](artifacts.md) to choose output paths and verify that approved documentation links to stable, accessible assets. Keep one source for each rule and link to it. Leave UI token tables to the UI design documentation.

@@ -1,5 +1,19 @@
 # Validation record
 
+## 1.0.1 · 2026-12-22 · macOS
+
+| Check | Result |
+| --- | --- |
+| Manifest and OpenAI interface | Ruby Psych parsed both YAML files. Verified unique keys, the folder and skill name, the description, MIT license, string version `1.0.1`, all eight mode routes, invocation metadata and both icon paths. The skill-creator validator stopped at its PyYAML import. The Ruby and package checks covered the applicable manifest and structure checks using installed tools. |
+| Documentation and package | Resolved 56 relative Markdown links and confirmed all 16 references are linked from the entrypoint. Checked whitespace and confirmed the package has no executable files, runtime dependency manifests or bundled fonts. |
+| HTML, SVG and contrast | Rechecked the existing Field Fold markup, inline symbols, SVG downloads and matching vector geometry, shared application content and offline structure. Parsed all four SVGs with `xmllint` and reproduced all four specimen contrast ratios. |
+| Git ignore diagnostics | Applied an example pattern to the existing index with a read-only query and confirmed that it reported the three matching tracked example SVGs. |
+| Relocation fixture | Copied the Field Fold board and its SVGs into an isolated fixture, moved the board and downloads into separate destination paths, updated the proposal and HTML links, and verified that the local dependencies resolved and original bytes were preserved. This exercised file and link handling. The relocated board was not rendered. |
+
+Reviewed all 16 [artifact scenarios](scenarios.md#artifact-storage-and-lifecycle) against the entrypoint, shared artifact policy and mode references. This was a static walkthrough. Live agent sessions, permission fallback in an agent, and end-to-end UI Consistency integration were not exercised. The prior rendering results below apply to the unchanged example files.
+
+## 1.0.0
+
 2026-12-22 · visual-identity 1.0.0 · macOS
 
 ## Automated checks

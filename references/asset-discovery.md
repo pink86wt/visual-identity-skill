@@ -2,6 +2,8 @@
 
 Inspect applicable instructions and existing identity docs, including current and proposal versions. Start with explicitly supplied materials and referenced project paths. Then sample relevant logo, icon, image, and documentation folders, manifests, font declarations, palette definitions, and representative usages. Look for SVG, PNG, JPEG, WebP and other images, sketches, screenshots, illustrations, photographs, moodboards, PDF guides, Figma documents when accessible, and website references when access is allowed. Stop when the scoped evidence is sufficient.
 
+For inventories and resuming prior work, use the [artifact policy](artifacts.md#keep-active-work-discoverable). Check recorded locations directly when ignored files may be omitted from default searches.
+
 For each relevant item, capture a path or source, scope, status, creative constraint, what you inspected, and any relevant rights, font, or access limits. Use a short note for a small project or an inventory for complex work.
 
 | Asset status | Meaning |
